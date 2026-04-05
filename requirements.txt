@@ -1,0 +1,11 @@
+# Universal Content Fetcher - Python Dependencies
+
+# Core tools
+yt-dlp>=2024.0.0
+whisper>=1.0.0
+edge-tts>=1.0.0
+
+# Optional
+openai-whisper>=1.0.0
+google-api-python-client>=2.0.0
+google-auth-oauthlib>=1.0.0

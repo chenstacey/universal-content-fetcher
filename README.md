@@ -279,18 +279,64 @@ cp /tmp/transcript/podcast.mp4.txt ./podcast_transcript.md
 
 ```
 universal-content-fetcher/
-├── README.md                    # 本文件
+├── README.md                    # This file
 ├── scripts/
-│   ├── xhs-download.sh         # 小红书下载
-│   ├── yt-download.sh           # YouTube下载
-│   ├── transcribe.sh            # Whisper转录
-│   ├── tts-voiceover.sh        # Edge TTS配音
-│   ├── podcast-fetch.sh         # 播客处理
-│   └── export-cookies.sh        # Cookies导出
+│   └── workflow.sh             # Complete workflow automation
+├── src/
+│   ├── yt_download.py          # YouTube video downloader
+│   ├── transcribe.py          # Whisper transcription
+│   ├── tts.py                 # Edge TTS voice generation
+│   └── merge.py               # FFmpeg video/audio merge
+├── requirements.txt           # Python dependencies
 ├── docs/
-│   ├── platform-guides/         # 各平台指南
-│   └── troubleshooting/         # 故障排除
-└── examples/                   # 示例
+│   ├── platform-guides/        # Platform-specific guides
+│   └── troubleshooting/        # Troubleshooting
+└── examples/                   # Example outputs
+```
+
+## 🚀 Quick Start
+
+### Installation
+```bash
+git clone https://github.com/chenstacey/universal-content-fetcher.git
+cd universal-content-fetcher
+pip install -r requirements.txt
+```
+
+### Complete Workflow
+```bash
+# YouTube video → transcription
+./scripts/workflow.sh youtube "https://youtube.com/watch?v=xxx"
+
+# Xiaohongshu video → transcription  
+# (requires cookies - see setup below)
+python3 src/yt_download.py "https://xiaohongshu.com/explore/xxx" --cookies ~/cookies/xhs.txt
+
+# Text → English voiceover
+./scripts/workflow.sh tts /path/to/script.txt --voice emma
+
+# Video + Audio → Merged output
+python3 src/merge.py video.mp4 audio.mp3 output.mp4
+```
+
+### Individual Tools
+```bash
+# Download YouTube video
+python3 src/yt_download.py "https://youtube.com/watch?v=xxx"
+
+# Output: /tmp/video.mp4
+
+# Transcribe video
+python3 src/transcribe.py /tmp/video.mp4 --model base
+# Output: /tmp/transcribe/video.mp4.txt
+
+# Generate English voiceover
+python3 src/tts.py /tmp/script.txt --voice emma
+# Output: /tmp/script.mp3
+
+# Merge video + new audio
+python3 src/merge.py /tmp/video.mp4 /tmp/audio.mp3 /tmp/output.mp4
+```
 ```
 
 ---
